@@ -91,6 +91,14 @@
     });
   });
 
+  // Start the organisation chart on its central leadership chain on narrow screens.
+  var orgViewport = document.querySelector('.org-viewport');
+  if (orgViewport && orgViewport.scrollWidth > orgViewport.clientWidth) {
+    var orgLeader = orgViewport.querySelector('#org-executive').getBoundingClientRect();
+    orgViewport.scrollLeft += orgLeader.left - orgViewport.getBoundingClientRect().left
+      + (orgLeader.width - orgViewport.clientWidth) / 2;
+  }
+
   // Animate charts and fade sections in as they scroll into view
   function show(el) {
     el.classList.add('in');

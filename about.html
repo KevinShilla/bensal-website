@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261103a">
+  <link rel="stylesheet" href="css/style.css?v=20261112-orgchart">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -165,46 +165,109 @@
         <h2>How the school is organised</h2>
         <p>From the directors to the classroom, this is who looks after what at Bensal.</p>
       </div>
-      <div class="org reveal" role="group" aria-label="Bensal organisation chart">
-        <div class="org-box top"><span class="title">Executive Director</span><span class="who">Prof. Benedict Kayombo</span></div>
-        <div class="org-line"></div>
-        <div class="org-box"><span class="title">Deputy Director</span><span class="who">Ms. Atuhuvye Kayombo</span></div>
-        <div class="org-line"></div>
-        <div class="org-depts">
-          <div class="org-dept">
-            <div class="org-dept-name">People</div>
-            <div class="org-box"><span class="title">Personnel Manager</span><span class="who">Ms. Anjanushe Kayombo</span></div>
-            <div class="org-line"></div>
-            <div class="org-box role"><span class="title">Non-academic staff</span></div>
-          </div>
-          <div class="org-dept">
-            <div class="org-dept-name">Operations</div>
-            <div class="org-box"><span class="title">Operation Manager</span><span class="who">Dr. Asungushe Kayombo</span></div>
-            <div class="org-line"></div>
-            <div class="org-box"><span class="title">Assistant Operation Manager</span><span class="who">Mr. William Mtweve</span></div>
-            <div class="org-line"></div>
-            <div class="org-box role"><span class="title">Head Teacher</span></div>
-            <div class="org-line"></div>
-            <div class="org-box role"><span class="title">Assistant Head Teacher</span></div>
-            <div class="org-line"></div>
-            <div class="org-masters">
-              <div class="org-box role"><span class="title">Discipline Master</span></div>
-              <div class="org-box role"><span class="title">Academic Master</span></div>
-              <div class="org-box role"><span class="title">Guidance &amp; Counselling</span></div>
-            </div>
-            <div class="org-line"></div>
-            <div class="org-box role"><span class="title">Teachers</span></div>
-          </div>
-          <div class="org-dept">
-            <div class="org-dept-name">Finance</div>
-            <div class="org-box"><span class="title">Financial Manager</span><span class="who">Ms. Atupyanie Kayombo</span></div>
-            <div class="org-line"></div>
-            <div class="org-box"><span class="title">Assistant Financial Manager</span><span class="who">Ms. Furaha Mtweve</span></div>
-            <div class="org-line"></div>
-            <div class="org-box role"><span class="title">Accountant</span></div>
-          </div>
+      <figure class="org reveal">
+        <figcaption class="org-caption" id="orgChartTitle">Bensal Pre &amp; Primary School Organization Chart</figcaption>
+        <p class="org-scroll-hint" id="orgScrollHint">Swipe or scroll sideways to see the whole chart.</p>
+        <div class="org-viewport" tabindex="0" role="region" aria-labelledby="orgChartTitle" aria-describedby="orgScrollHint">
+          <svg class="org-chart" viewBox="0 0 1100 1000" width="1100" height="1000" role="img" aria-labelledby="orgChartTitle orgChartDescription" xmlns="http://www.w3.org/2000/svg">
+            <desc id="orgChartDescription">Executive Director Prof. Benedict Kayombo leads Deputy Director Ms. Atuhuvye Kayombo. The Deputy Director connects to Personnel Manager Ms. Anjanushe Kayombo, Operation Manager Dr. Asungushe Kayombo and Financial Manager Ms. Atupyanie Kayombo. The Personnel Manager connects down to Non-Academic Staff, with a horizontal connection to Assistant Operation Manager Mr. William Mtweve. The Operation Manager also connects down to the Assistant Operation Manager, who connects right to Assistant Financial Manager Ms. Furaha Mtweve and down to the Head Teacher. The Financial Manager connects down to the Assistant Financial Manager, then the Accountant. The Head Teacher connects down to the Assistant Head Teacher, who branches to the Discipline Master, Academic Master and Guidance/ Counsellor. The Academic Master connects down to Teachers.</desc>
+            <defs>
+              <marker id="orgArrow" viewBox="0 0 7 6" refX="7" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M 0 0 L 7 3 L 0 6 Z" class="org-arrowhead"/>
+              </marker>
+            </defs>
+
+            <!-- Keep these connections and their directions as on the school's original chart. -->
+            <g class="org-connectors" aria-hidden="true">
+              <path data-from="executive" data-to="deputy" d="M 512 100 V 130" marker-end="url(#orgArrow)"/>
+              <path data-from="deputy" data-to="personnel" d="M 512 202 V 222 H 195 V 246" marker-end="url(#orgArrow)"/>
+              <path data-from="deputy" data-to="operation" d="M 512 202 V 246" marker-end="url(#orgArrow)"/>
+              <path data-from="deputy" data-to="financial" d="M 512 202 V 222 H 870 V 246" marker-end="url(#orgArrow)"/>
+              <path data-from="personnel" data-to="non-academic" d="M 195 340 V 924" marker-end="url(#orgArrow)"/>
+              <!-- The original has a plain horizontal line at this junction, without an arrowhead. -->
+              <path data-from="personnel" data-to="assistant-operation" d="M 195 432 H 362"/>
+              <path data-from="operation" data-to="assistant-operation" d="M 512 340 V 380" marker-end="url(#orgArrow)"/>
+              <path data-from="financial" data-to="assistant-financial" d="M 870 340 V 380" marker-end="url(#orgArrow)"/>
+              <path data-from="assistant-operation" data-to="assistant-financial" d="M 662 432 H 720" marker-end="url(#orgArrow)"/>
+              <path data-from="assistant-operation" data-to="head-teacher" d="M 512 484 V 526" marker-end="url(#orgArrow)"/>
+              <path data-from="assistant-financial" data-to="accountant" d="M 870 484 V 526" marker-end="url(#orgArrow)"/>
+              <path data-from="head-teacher" data-to="assistant-head" d="M 512 586 V 620" marker-end="url(#orgArrow)"/>
+              <path data-from="assistant-head" data-to="discipline" d="M 512 680 V 704 H 330 V 734" marker-end="url(#orgArrow)"/>
+              <path data-from="assistant-head" data-to="academic" d="M 512 680 V 704 H 591 V 734" marker-end="url(#orgArrow)"/>
+              <path data-from="assistant-head" data-to="guidance" d="M 512 680 V 704 H 886 V 734" marker-end="url(#orgArrow)"/>
+              <path data-from="academic" data-to="teachers" d="M 591 798 V 834" marker-end="url(#orgArrow)"/>
+            </g>
+
+            <g class="org-node" id="org-executive">
+              <rect x="347" y="28" width="330" height="72" rx="10"/>
+              <text x="512" y="56" class="org-role">Executive Director</text>
+              <text x="512" y="82" class="org-person">Prof. Benedict Kayombo</text>
+            </g>
+            <g class="org-node" id="org-deputy">
+              <rect x="347" y="130" width="330" height="72" rx="10"/>
+              <text x="512" y="158" class="org-role">Deputy Director</text>
+              <text x="512" y="184" class="org-person">Ms. Atuhuvye Kayombo</text>
+            </g>
+            <g class="org-node" id="org-personnel">
+              <rect x="60" y="246" width="270" height="94" rx="10"/>
+              <text x="195" y="274" class="org-role">Personnel Manager</text>
+              <text x="195" y="301" class="org-person"><tspan x="195">Ms. Anjanushe</tspan><tspan x="195" dy="24">Kayombo</tspan></text>
+            </g>
+            <g class="org-node" id="org-operation">
+              <rect x="362" y="246" width="300" height="94" rx="10"/>
+              <text x="512" y="281" class="org-role">Operation Manager</text>
+              <text x="512" y="310" class="org-person">Dr. Asungushe Kayombo</text>
+            </g>
+            <g class="org-node" id="org-financial">
+              <rect x="720" y="246" width="300" height="94" rx="10"/>
+              <text x="870" y="281" class="org-role">Financial Manager</text>
+              <text x="870" y="310" class="org-person">Ms. Atupyanie Kayombo</text>
+            </g>
+            <g class="org-node" id="org-assistant-operation">
+              <rect x="362" y="380" width="300" height="104" rx="10"/>
+              <text x="512" y="410" class="org-role"><tspan x="512">Assistant Operation</tspan><tspan x="512" dy="24">Manager</tspan></text>
+              <text x="512" y="465" class="org-person">Mr. William Mtweve</text>
+            </g>
+            <g class="org-node" id="org-assistant-financial">
+              <rect x="720" y="380" width="300" height="104" rx="10"/>
+              <text x="870" y="410" class="org-role"><tspan x="870">Assistant Financial</tspan><tspan x="870" dy="24">Manager</tspan></text>
+              <text x="870" y="465" class="org-person">Ms. Furaha Mtweve</text>
+            </g>
+            <g class="org-node" id="org-head-teacher">
+              <rect x="362" y="526" width="300" height="60" rx="10"/>
+              <text x="512" y="564" class="org-role">Head Teacher</text>
+            </g>
+            <g class="org-node" id="org-accountant">
+              <rect x="745" y="526" width="250" height="60" rx="10"/>
+              <text x="870" y="564" class="org-role">Accountant</text>
+            </g>
+            <g class="org-node" id="org-assistant-head">
+              <rect x="362" y="620" width="300" height="60" rx="10"/>
+              <text x="512" y="658" class="org-role">Assistant Head Teacher</text>
+            </g>
+            <g class="org-node" id="org-discipline">
+              <rect x="220" y="734" width="220" height="64" rx="10"/>
+              <text x="330" y="774" class="org-role">Discipline Master</text>
+            </g>
+            <g class="org-node" id="org-academic">
+              <rect x="456" y="734" width="270" height="64" rx="10"/>
+              <text x="591" y="774" class="org-role">Academic Master</text>
+            </g>
+            <g class="org-node" id="org-guidance">
+              <rect x="752" y="734" width="268" height="64" rx="10"/>
+              <text x="886" y="774" class="org-role">Guidance/ Counsellor</text>
+            </g>
+            <g class="org-node" id="org-teachers">
+              <rect x="456" y="834" width="270" height="64" rx="10"/>
+              <text x="591" y="874" class="org-role">Teachers</text>
+            </g>
+            <g class="org-node" id="org-non-academic">
+              <rect x="50" y="924" width="290" height="64" rx="10"/>
+              <text x="195" y="964" class="org-role">Non-Academic Staff</text>
+            </g>
+          </svg>
         </div>
-      </div>
+      </figure>
     </div>
   </section>
 
@@ -320,6 +383,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261103a"></script>
+<script src="js/main.js?v=20261112-orgchart"></script>
 </body>
 </html>

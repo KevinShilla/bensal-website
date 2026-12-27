@@ -368,6 +368,14 @@ p { margin: 0 0 1em; }
   background: var(--brand); color: #fff; font-size: .72rem; font-weight: 700;
   letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px;
 }
+/* Slow gold glow, five times, then still. The words themselves never fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .notice-glow { animation: notice-glow 4s ease-in-out 1s 5; }
+}
+@keyframes notice-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 165, 38, 0); }
+  50% { box-shadow: 0 0 0 3px rgba(224, 165, 38, .75), 0 0 18px 5px rgba(224, 165, 38, .7); }
+}
 .notice p { margin: 0; flex: 1 1 320px; font-size: .95rem; color: var(--ink); }
 .notice-link { font-weight: 700; color: var(--brand); white-space: nowrap; }
 .notice-apply { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }

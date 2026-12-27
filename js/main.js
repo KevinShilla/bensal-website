@@ -66,6 +66,37 @@
     if (today >= day(el.dataset.from)) el.hidden = false; else el.remove();
   });
 
+  // "Copy email" buttons
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    var label = btn.textContent, timer = null;
+    btn.hidden = false;
+    function done(ok) {
+      btn.textContent = ok ? 'Copied!' : 'Copy failed';
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = label; }, 2500);
+    }
+    // Older browsers and some in-app browsers don't have navigator.clipboard
+    function fallback() {
+      var box = document.createElement('textarea');
+      box.value = btn.dataset.copy;
+      box.setAttribute('readonly', '');
+      box.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(box);
+      box.select();
+      box.setSelectionRange(0, box.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      box.remove();
+      btn.focus();
+      done(ok);
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(btn.dataset.copy).then(function () { done(true); }, fallback);
+      } else fallback();
+    });
+  });
+
   // School Life video: play the next clip when one ends, buttons to switch
   document.querySelectorAll('.video-playlist').forEach(function (frame) {
     var video = frame.querySelector('video');

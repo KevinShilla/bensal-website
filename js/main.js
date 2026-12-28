@@ -59,7 +59,7 @@
   var today = new Date();
   today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   function day(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
-  document.querySelectorAll('.notice [data-until]').forEach(function (el) {
+  document.querySelectorAll('.notice[data-until], .notice [data-until]').forEach(function (el) {
     if (today > day(el.dataset.until)) el.remove();
   });
   document.querySelectorAll('.notice [data-from]').forEach(function (el) {
